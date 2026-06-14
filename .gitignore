@@ -1,0 +1,99 @@
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.env/
+.venv/
+
+# --------------------
+# Environment Variables
+# --------------------
+.env
+
+# --------------------
+# Streamlit
+# --------------------
+.streamlit/secrets.toml
+
+# --------------------
+# Jupyter
+# --------------------
+.ipynb_checkpoints/
+
+# --------------------
+# VS Code
+# --------------------
+.vscode/
+
+# --------------------
+# PyCharm
+# --------------------
+.idea/
+
+# --------------------
+# Logs
+# --------------------
+*.log
+logs/
+
+# --------------------
+# ChromaDB
+# --------------------
+chroma_db/
+chroma/
+*.sqlite3
+
+# --------------------
+# LangChain
+# --------------------
+.langchain/
+
+# --------------------
+# MongoDB Local Files
+# --------------------
+mongodb_data/
+
+# --------------------
+# OS Files
+# --------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --------------------
+# Build Artifacts
+# --------------------
+build/
+dist/
+*.egg-info/
+
+# --------------------
+# Testing
+# --------------------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --------------------
+# Temporary Files
+# --------------------
+tmp/
+temp/
+*.tmp
+
+# --------------------
+# Ollama Generated Files
+# --------------------
+ollama_cache/
+
+# --------------------
+# Secrets / Keys
+# --------------------
+*.pem
+*.key
+*.crt
