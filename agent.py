@@ -1,10 +1,20 @@
 from langchain_ollama import ChatOllama
 from tools import TOOL_MAP
+import time
+
+def log(stage, message):
+
+    print(
+        f"[{time.strftime('%H:%M:%S')}] "
+        f"[{stage}] {message}"
+    )
 
 
 class APISelectorAgent:
 
     def __init__(self, vectorstore):
+
+        log("INIT", "Loading vectorstore + LLM")
 
         self.retriever = vectorstore.as_retriever(
             search_kwargs={"k": 3}
@@ -15,12 +25,18 @@ class APISelectorAgent:
             temperature=0
         )
 
+        log("INIT", "Agent ready")
+
     def choose_api(self, question):
+
+        log("STEP 1", "Retrieving relevant APIs from Chroma")
 
         docs = self.retriever.invoke(question)
 
-        # ❗ Fallback if nothing retrieved
         if not docs:
+
+            log("STEP 1", "No documents found")
+
             return None
 
         options = [
@@ -31,46 +47,41 @@ class APISelectorAgent:
             for d in docs
         ]
 
+        log(
+            "STEP 1",
+            f"Retrieved APIs: {[o['api'] for o in options]}"
+        )
+
+        log("STEP 2", "Building LLM prompt")
+
         prompt = f"""
 You are an AI telecom support agent.
-
-Your job is to select the BEST API to solve the user request.
-
----
 
 USER REQUEST:
 {question}
 
----
-
 AVAILABLE APIS:
 """
 
-        for i, o in enumerate(options, 1):
+        for o in options:
 
             prompt += f"""
-{i}. API: {o['api']}
-   Description: {o['desc']}
+API: {o['api']}
+Description: {o['desc']}
 """
 
         prompt += """
 
----
-
-INSTRUCTIONS:
-Step 1: Understand the user request
-Step 2: Compare with available APIs
-Step 3: Choose the best matching API
-
-Rules:
-- If NONE of the APIs match the request, return: NONE
-- Return ONLY the API name or NONE
-- No explanation
+Return ONLY the API name or NONE.
 """
+
+        log("STEP 3", "Sending request to LLM (Ollama)")
 
         result = self.llm.invoke(prompt)
 
         api_name = result.content.strip()
+
+        log("STEP 3", f"LLM selected: {api_name}")
 
         if api_name == "NONE":
             return None
@@ -79,21 +90,27 @@ Rules:
 
     def run(self, question, phone="09123456789"):
 
+        log("REQUEST", f"User input: {question}")
+
         api_name = self.choose_api(question)
 
-        # ❗ DEFAULT ANSWER (NO MATCH FOUND)
         if api_name is None:
+
+            log("FINAL", "No matching API found")
 
             return {
                 "selected_api": "NONE",
                 "result": (
                     "I couldn't find a matching functionality "
-                    "in the system for this request."
+                    "in the system."
                 )
             }
 
-        # ❗ Safety check
+        log("STEP 4", f"Executing tool: {api_name}")
+
         if api_name not in TOOL_MAP:
+
+            log("ERROR", "Invalid API returned by LLM")
 
             return {
                 "selected_api": "UNKNOWN",
@@ -101,6 +118,8 @@ Rules:
             }
 
         result = TOOL_MAP[api_name](phone)
+
+        log("STEP 5", f"Tool result: {result}")
 
         return {
             "selected_api": api_name,

@@ -6,19 +6,19 @@ app = Flask(__name__)
 @app.route("/recover_pin", methods=["POST"])
 def recover_pin():
 
-    data = request.json
-    phone = data.get("phone")
+    data = request.get_json(force=True)
+    phone = data.get("phone", "unknown")
 
     return jsonify({
         "status": "success",
-        "message": f"PIN reset link sent to {phone}"
+        "message": f"PIN recovery started for {phone}"
     })
 
 
 @app.route("/check_balance", methods=["POST"])
 def check_balance():
 
-    data = request.json
+    data = request.get_json(force=True)
 
     return jsonify({
         "status": "success",
@@ -29,8 +29,6 @@ def check_balance():
 @app.route("/activate_roaming", methods=["POST"])
 def activate_roaming():
 
-    data = request.json
-
     return jsonify({
         "status": "success",
         "message": "Roaming activated"
@@ -39,8 +37,6 @@ def activate_roaming():
 
 @app.route("/block_sim", methods=["POST"])
 def block_sim():
-
-    data = request.json
 
     return jsonify({
         "status": "success",
@@ -51,13 +47,11 @@ def block_sim():
 @app.route("/change_plan", methods=["POST"])
 def change_plan():
 
-    data = request.json
-
     return jsonify({
         "status": "success",
-        "message": "Plan updated"
+        "message": "Plan updated successfully"
     })
 
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    app.run(host="0.0.0.0" ,port=5000, debug=True)
