@@ -1,29 +1,24 @@
 import pymysql
-from config import *
+
 
 def get_connection():
-
     return pymysql.connect(
-        host=MYSQL_HOST,
-        user=MYSQL_USER,
-        password=MYSQL_PASSWORD,
-        database=MYSQL_DB
+        host="localhost",
+        user="root",
+        password="",
+        database="support_agent"
     )
 
 
-def get_all_functionalities():
-
+def load_apis():
     conn = get_connection()
+    cur = conn.cursor()
 
-    cursor = conn.cursor()
+    cur.execute(
+        "SELECT api_name, description FROM functionalities"
+    )
 
-    cursor.execute("""
-        SELECT api_name, description
-        FROM functionalities
-    """)
-
-    rows = cursor.fetchall()
-
+    data = cur.fetchall()
     conn.close()
 
-    return rows
+    return data

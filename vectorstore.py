@@ -1,32 +1,20 @@
-from db import get_all_functionalities
-
 from langchain_core.documents import Document
-
-from langchain_ollama import (
-    OllamaEmbeddings
-)
-
-from langchain_community.vectorstores import (
-    Chroma
-)
-
-from config import *
+from langchain_ollama import OllamaEmbeddings
+from langchain_community.vectorstores import Chroma
+from db import load_apis
 
 
 def build_vectorstore():
 
-    rows = get_all_functionalities()
+    rows = load_apis()
 
-    documents = []
+    docs = []
 
-    for api_name, description in rows:
+    for api_name, desc in rows:
 
-        documents.append(
-
+        docs.append(
             Document(
-
-                page_content=description,
-
+                page_content=desc,
                 metadata={
                     "api_name": api_name
                 }
@@ -34,11 +22,11 @@ def build_vectorstore():
         )
 
     embeddings = OllamaEmbeddings(
-        model=EMBED_MODEL
+        model="nomic-embed-text"
     )
 
     vectorstore = Chroma.from_documents(
-        documents,
+        docs,
         embeddings
     )
 
