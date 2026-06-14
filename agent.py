@@ -2,6 +2,8 @@ from langchain_ollama import ChatOllama
 from tools import TOOL_MAP
 import time
 
+
+
 def log(stage, message):
 
     print(

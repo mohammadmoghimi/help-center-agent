@@ -75,11 +75,59 @@ def change_plan(phone):
         {"phone": phone}
     )
 
+def recharge_balance(phone):
+    return safe_post(f"{BASE_URL}/recharge_balance", {"phone": phone})
+
+
+def get_usage_report(phone):
+    return safe_post(f"{BASE_URL}/get_usage_report", {"phone": phone})
+
+
+def activate_international_calls(phone):
+    return safe_post(f"{BASE_URL}/activate_international_calls", {"phone": phone})
+
+
+def deactivate_roaming(phone):
+    return safe_post(f"{BASE_URL}/deactivate_roaming", {"phone": phone})
+
+
+def replace_sim(phone):
+    return safe_post(f"{BASE_URL}/replace_sim", {"phone": phone})
+
+
+def get_sim_info(phone):
+    return safe_post(f"{BASE_URL}/get_sim_info", {"phone": phone})
+
+
+def enable_call_forwarding(phone):
+    return safe_post(f"{BASE_URL}/enable_call_forwarding", {"phone": phone})
+
+
+def disable_call_forwarding(phone):
+    return safe_post(f"{BASE_URL}/disable_call_forwarding", {"phone": phone})
+
+
+def get_offers(phone):
+    return safe_post(f"{BASE_URL}/get_offers", {"phone": phone})
+
+
+def report_network_issue(phone):
+    return safe_post(f"{BASE_URL}/report_network_issue", {"phone": phone})
 
 TOOL_MAP = {
     "recover_pin": recover_pin,
     "check_balance": check_balance,
     "activate_roaming": activate_roaming,
     "block_sim": block_sim,
-    "change_plan": change_plan
+    "change_plan": change_plan,
+    "recharge_balance": recharge_balance,
+    "get_usage_report": get_usage_report,
+    "activate_international_calls": activate_international_calls,
+    "deactivate_roaming": deactivate_roaming,
+    "replace_sim": replace_sim,
+    "get_sim_info": get_sim_info,
+    "enable_call_forwarding": enable_call_forwarding,
+    "disable_call_forwarding": disable_call_forwarding,
+    "get_offers": get_offers,
+    "report_network_issue": report_network_issue
 }
